@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 初号机能量条 gizmo -->
+  <FirstUnit_GizmoTitle>能量</FirstUnit_GizmoTitle>
+  <FirstUnit_GizmoTip>初号机的生物能量池。护盾消耗、机械组装与守卫维持均从该能量池取能。
+能量可通过吸收周边高破损度物品与有害垃圾补充。</FirstUnit_GizmoTip>
+
+  <!-- 废料回收组件 -->
+  <FirstUnit_RecyclerToggleLabel>废料回收</FirstUnit_RecyclerToggleLabel>
+  <FirstUnit_RecyclerToggleDesc>切换初号机的废料回收行为。开启后，初号机会持续扫描周边的高破损度物品与有害垃圾，将其分解吸收并转化为自身能量。</FirstUnit_RecyclerToggleDesc>
+  <FirstUnit_RecyclerStatus>废料回收状态：{0}</FirstUnit_RecyclerStatus>
+  <FirstUnit_RecyclerOn>开启</FirstUnit_RecyclerOn>
+  <FirstUnit_RecyclerOff>关闭</FirstUnit_RecyclerOff>
+
+  <!-- 机械组装组件 -->
+  <FirstUnit_MissingEnergy>初号机：能量不足，无法组装机械单位。</FirstUnit_MissingEnergy>
+  <FirstUnit_Assemble>组装{0}</FirstUnit_Assemble>
+  <FirstUnit_AssembleDesc>消耗 {1} 能量，组装一台 {0}。</FirstUnit_AssembleDesc>
+  <FirstUnit_AutoGuardLabel>自动维持守卫</FirstUnit_AutoGuardLabel>
+  <FirstUnit_AutoGuardDesc>自动在初号机周边维持一组守卫机械。守卫数量不足时优先消耗能量自动生成。</FirstUnit_AutoGuardDesc>
+
+  <!-- 初号机核心 inspect 字符串 -->
+  <FirstUnit_Energy>能量：{0} / {1}</FirstUnit_Energy>
+  <FirstUnit_Bandwidth>总带宽：{0}</FirstUnit_Bandwidth>
+  <FirstUnit_BoundTo>监管者：{0}</FirstUnit_BoundTo>
+  <FirstUnit_Unbound>监管者：带宽核心</FirstUnit_Unbound>
+
+  <!-- 初号机召唤充能 -->
+  <FirstUnit_SummonGizmoTitle>初号机召唤充能</FirstUnit_SummonGizmoTitle>
+  <FirstUnit_SummonGizmoTip>召唤祭坛正在从储存物质中组装初号机。充能完成后，初号机将作为独立单位降临殖民地。</FirstUnit_SummonGizmoTip>
+  <FirstUnit_SummonChargeProgress>初号机召唤充能：{0}%</FirstUnit_SummonChargeProgress>
+
+  <!-- 能量护盾 -->
+  <FirstUnit_Shield>能量护盾：{0}</FirstUnit_Shield>
+  <FirstUnit_ShieldActive>激活</FirstUnit_ShieldActive>
+  <FirstUnit_ShieldCharging>充能中</FirstUnit_ShieldCharging>
+  <FirstUnit_ShieldToggleLabel>能量护盾</FirstUnit_ShieldToggleLabel>
+  <FirstUnit_ShieldToggleDesc>切换初号机的能量护盾。开启期间持续消耗生物能量池拦截远程与爆炸伤害；关闭后能量池将专注于恢复与机械组装。</FirstUnit_ShieldToggleDesc>
+
+  <!-- 智能力场 -->
+  <FirstUnit_ChargeFieldLabel>智能力场</FirstUnit_ChargeFieldLabel>
+  <FirstUnit_ChargeFieldDesc>切换初号机的智能力场。开启后，初号机周期性为自身周边领域内的友好机械族单位补充机械能量。</FirstUnit_ChargeFieldDesc>
+  <FirstUnit_ChargeFieldStatus>智能力场：{0}</FirstUnit_ChargeFieldStatus>
+
+  <!-- 远程行进命令 -->
+  <FirstUnit_TeleportLabel>瞬间传送</FirstUnit_TeleportLabel>
+  <FirstUnit_TeleportDesc>消耗 {0} 能量，将初号机瞬间传送到地图上任意可站立位置。传送无视路径与障碍，适合快速抵达战场或撤离危险区域。</FirstUnit_TeleportDesc>
+  <FirstUnit_TeleportNeedDraft>需先征召初号机才能使用瞬间传送。</FirstUnit_TeleportNeedDraft>
+  <FirstUnit_NoEnergy>初号机：能量不足。</FirstUnit_NoEnergy>
+  <FirstUnit_TeleportNoEnergy>初号机：能量不足，无法进行瞬间传送。</FirstUnit_TeleportNoEnergy>
+  <FirstUnit_TeleportNoCell>初号机：目标位置无法站立。</FirstUnit_TeleportNoCell>
+
+  <!-- EMP 冲击波 -->
+  <FirstUnit_ShockwaveLabel>EMP 冲击波</FirstUnit_ShockwaveLabel>
+  <FirstUnit_ShockwaveDesc>消耗 {0} 能量，释放一道以初号机为中心的环形 EMP 冲击波，对范围内所有机械单位造成眩晕与伤害。</FirstUnit_ShockwaveDesc>
+  <FirstUnit_ShockwaveNeedDraft>需先征召初号机才能释放 EMP 冲击波。</FirstUnit_ShockwaveNeedDraft>
+  <FirstUnit_ShockwaveNoEnergy>初号机：能量不足，无法释放 EMP 冲击波。</FirstUnit_ShockwaveNoEnergy>
+
+  <!-- 过载模式 -->
+  <FirstUnit_OverdriveLabel>过载模式</FirstUnit_OverdriveLabel>
+  <FirstUnit_OverdriveDesc>切换初号机的过载模式。开启期间消耗能量提升移动速度，显著加快攻防节奏。</FirstUnit_OverdriveDesc>
+  <FirstUnit_OverdriveStatus>过载模式：{0}</FirstUnit_OverdriveStatus>
+  <FirstUnit_OverdriveOn>开启</FirstUnit_OverdriveOn>
+  <FirstUnit_OverdriveOff>关闭</FirstUnit_OverdriveOff>
+  <FirstUnit_OverdriveNoEnergy>初号机：能量不足，无法维持过载模式。</FirstUnit_OverdriveNoEnergy>
+</LanguageData>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>初号机（Evangelion Unit-01）</name>
+  	<packageId>dlycn.AutonomousDrone</packageId>
+	<author>dlycn</author>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>Ludeon.RimWorld.Odyssey</packageId>
+			<displayName>Odyssey</displayName>
+		</li>
+	</modDependencies>
+	<loadAfter />
+    <description>&lt;color=orange&gt;&lt;b&gt;初号机（EVA-01）&lt;/b&gt;&lt;/color&gt;
+
+&lt;b&gt;&lt;size=22&gt;800 带宽巨型自律机械 &amp; 唤醒祭坛&lt;/size&gt;&lt;/b&gt;
+
+&lt;b&gt;■ 初号机（EVA-01）&lt;/b&gt;
+通过建造初号机唤醒祭坛，可召唤一台内置 800 带宽核心的巨型工程机械族单位：
+• 双武器装备（远程主炮 + 巨型近战切割刃）
+• 能量池驱动个人护盾，拦截远程与爆炸伤害
+• 主动吸收周边高破损度物品与有害垃圾，转化为能量存储
+• 消耗能量，自主组装建造/工艺/搬运/清洁/救护 5 种工作机械
+• 自动在周边维持守卫机械，纳入自指挥带宽体系
+• 内置带宽核心，无需机控中枢即可作为独立机械管理者全自主自律工作
+
+无浪费、无培育周期，建造祭坛后即可获得无限成长的自律机械战力。
+Colony-friendly translation supported.
+</description>
+</ModMetaData>

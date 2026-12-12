@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Mech_FirstUnit.label>初号机</Mech_FirstUnit.label>
+  <Mech_FirstUnit.description>初号机 — 一台突破原生带宽上限的巨型工程机械族单位。它内置完整的机械链接口与带宽核心，可直接作为独立机械管理者运作。
+初号机可吸收周边高破损度物品与有害垃圾转化为自身能量，从能量池中汲取动力生成护盾拦截远程与爆炸伤害，还能消耗能量自主建造基础工作机械。
+它会自动在周边维持一组守卫单位，且完全服从绑定监管者的指令，以自律状态持续执行建设与防卫任务。
+* 内置 800 总带宽
+* 支持双武器装备
+* 自主废料回收与能量循环
+* 可直接生成建造/工艺/搬运/清洁/救护 5 种基础工作机械</Mech_FirstUnit.description>
+
+  <Melee_FirstUnitBlade.label>初号机巨刃</Melee_FirstUnitBlade.label>
+  <Melee_FirstUnitBlade.description>一把为初号机量身打造的巨型近战切割刃。刀身内嵌的微型振金单元高速震颤，足以撕开装甲与墙体。它被固定在初号机的副武器挂点，与主远程炮组成双武器系统。</Melee_FirstUnitBlade.description>
+
+  <Melee_FU_ProgressiveKnife.label>渐进式军刀</Melee_FU_ProgressiveKnife.label>
+  <Melee_FU_ProgressiveKnife.description>基于初号机割裂刃技术缩量制造的高周波军刀。刀身内置微型颤振单元，对重型目标依旧锋利。装备时占用 84 点机械带宽。它只能在初号机召唤祭坛的生产清单中制造。</Melee_FU_ProgressiveKnife.description>
+
+</LanguageData>

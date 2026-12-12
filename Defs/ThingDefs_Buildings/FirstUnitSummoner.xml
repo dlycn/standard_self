@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 初号机召唤祭坛：生成唯一玩家派系初号机 -->
+  <ThingDef ParentName="BenchBase">
+    <defName>FirstUnitSummoner</defName>
+    <label>first unit summoner</label>
+    <description>A maintenance cradle that binds a dormant Evangelion-type mechanoid to this colony. Once activated, it assembles the First Unit from stored matter and transfers ownership to the colony. The First Unit serves as a colossal autonomous labor mech with a built-in bandwidth core. Its tooling racks can also fabricate advanced equipment for human colonists.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <designationCategory>Security</designationCategory>
+    <graphicData>
+      <texPath>Things/Building/Production/FirstUnitSummoner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.8, 0.8, 2.8)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-30</Beauty>
+      <WorkToBuild>1200</WorkToBuild>
+    </statBases>
+    <building>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <costList>
+      <Steel>400</Steel>
+      <Plasteel>150</Plasteel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <fillPercent>0.35</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="FirstUnit.CompProperties_FirstUnitSummoner">
+        <kindDef>Mech_FirstUnit</kindDef>
+        <spawnRadius>3</spawnRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 召唤祭坛的工种定义：让人类殖民者可以在祭坛上配置并执行生产清单（制造人类装备，如 Melee_FU_ProgressiveKnife）。
+       BillUtility.GetWorkgiver 依赖 fixedBillGiverDefs 精确匹配 FirstUnitSummoner，
+       缺少对应 WorkGiverDef 时，打开祭坛的配方配置窗口会因 GetWorkgiver() 返回 null 触发空引用崩溃。 -->
+  <WorkGiverDef>
+    <defName>WorkGiver_FirstUnitSummoner</defName>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <fixedBillGiverDefs>
+      <li>FirstUnitSummoner</li>
+    </fixedBillGiverDefs>
+    <scanThings>true</scanThings>
+    <emergency>false</emergency>
+    <verb>制造</verb>
+    <gerund>制造</gerund>
+  </WorkGiverDef>
+
+</Defs>
