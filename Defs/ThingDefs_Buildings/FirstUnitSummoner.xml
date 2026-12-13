@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <!-- 初号机召唤祭坛：生成唯一玩家派系初号机 -->
-  <ThingDef ParentName="BenchBase">
+  <!-- 唤启祭坛：生成唯一玩家派系泰坦（不可造物，仅用于唤醒泰坦） -->
+  <ThingDef ParentName="BuildingBase">
     <defName>FirstUnitSummoner</defName>
-    <label>first unit summoner</label>
-    <description>A maintenance cradle that binds a dormant Evangelion-type mechanoid to this colony. Once activated, it assembles the First Unit from stored matter and transfers ownership to the colony. The First Unit serves as a colossal autonomous labor mech with a built-in bandwidth core. Its tooling racks can also fabricate advanced equipment for human colonists.</description>
-    <thingClass>Building_WorkTable</thingClass>
+    <label>awakening altar</label>
+    <description>A maintenance altar that wakes the dormant colossal autonomous mechanoid known as the Titan, binding it to this colony. Once the charge sequence completes, the Titan rises from stored matter and serves as a self-sufficient overseer. It is not a production machine — it is an awakening site.</description>
+    <thingClass>Building</thingClass>
     <tickerType>Normal</tickerType>
     <rotatable>false</rotatable>
-    <hasInteractionCell>true</hasInteractionCell>
-    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
     <designationCategory>Security</designationCategory>
     <graphicData>
       <texPath>Things/Building/Production/FirstUnitSummoner</texPath>
@@ -31,7 +29,6 @@
       <buildingTags>
         <li>Production</li>
       </buildingTags>
-      <workTableRoomRole>Workshop</workTableRoomRole>
       <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
     </building>
     <costList>
@@ -41,10 +38,6 @@
       <ComponentSpacer>4</ComponentSpacer>
     </costList>
     <fillPercent>0.35</fillPercent>
-    <surfaceType>Item</surfaceType>
-    <inspectorTabs>
-      <li>ITab_Bills</li>
-    </inspectorTabs>
     <comps>
       <li Class="FirstUnit.CompProperties_FirstUnitSummoner">
         <kindDef>Mech_FirstUnit</kindDef>

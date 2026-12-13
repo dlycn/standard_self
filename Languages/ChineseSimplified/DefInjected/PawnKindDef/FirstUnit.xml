@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <Mech_FirstUnit.label>初号机</Mech_FirstUnit.label>
-  <Mech_FirstUnit.labelPlural>初号机</Mech_FirstUnit.labelPlural>
-  <Mech_FirstUnit.description>初号机</Mech_FirstUnit.description>
+  <Mech_FirstUnit.label>泰坦</Mech_FirstUnit.label>
+  <Mech_FirstUnit.labelPlural>泰坦编队</Mech_FirstUnit.labelPlural>
+  <Mech_FirstUnit.description>泰坦</Mech_FirstUnit.description>
 
 </LanguageData>

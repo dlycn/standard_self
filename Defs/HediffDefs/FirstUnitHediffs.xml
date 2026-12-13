@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-  <!-- 初号机带宽核心：+800 机械带宽，+6 控制组，使其可同时指挥大量工作机械 -->
+  <!-- 泰坦带宽核心：+888 机械带宽，+6 控制组；与机控中枢（+6/+2）叠加为 894/8，供泰坦指挥海量机械族 -->
   <HediffDef ParentName="ImplantHediffBase">
     <defName>FU_BandwidthCore</defName>
     <hediffClass>Hediff</hediffClass>
     <label>bandwidth core</label>
-    <description>一个植入初号机胸腔深处的核心控制单元。它既是初号机自带的辅助机械心智，也是庞大带宽池的源头——供初号机同时指挥成百上千台工作机械的自律工作。</description>
-    <descriptionShort>A massive bandwidth core that grants +800 mech bandwidth and +6 mech control groups.</descriptionShort>
+    <description>一个植入泰坦胸腔深处的核心控制单元。它既是泰坦自带的超维机械心智，也是庞大带宽池的源头——供泰坦同时指挥数百台工作机械的自律工作。</description>
+    <descriptionShort>A colossal bandwidth core that grants +888 mech bandwidth and +6 mech control groups.</descriptionShort>
     <isBad>false</isBad>
     <duplicationAllowed>false</duplicationAllowed>
     <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
@@ -15,30 +15,8 @@
     <stages>
       <li>
         <statOffsets>
-          <MechBandwidth>800</MechBandwidth>
+          <MechBandwidth>888</MechBandwidth>
           <MechControlGroups>6</MechControlGroups>
-        </statOffsets>
-      </li>
-    </stages>
-  </HediffDef>
-
-<HediffDef>
-    <defName>FU_OverdriveActive</defName>
-    <hediffClass>Hediff</hediffClass>
-    <label>overdrive active</label>
-    <description>初号机核心正在过载运转。能源炉全功率输出，极大提升移动速度。</description>
-    <descriptionShort>+50% movement speed.</descriptionShort>
-    <isBad>false</isBad>
-    <tendable>false</tendable>
-    <makesAlert>false</makesAlert>
-    <everCurableByItem>false</everCurableByItem>
-    <maxSeverity>1</maxSeverity>
-    <initialSeverity>1</initialSeverity>
-    <stages>
-      <li>
-        <label>overdrive active</label>
-        <statOffsets>
-          <MoveSpeed>3.0</MoveSpeed>
         </statOffsets>
       </li>
     </stages>

@@ -1,109 +1,224 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <!-- 初号机副武器：巨大近战切割刃。equipmentType=None 使其可与主武器共存（双武器槽） -->
-  <ThingDef ParentName="BaseMeleeWeapon">
-    <defName>Melee_FirstUnitBlade</defName>
-    <label>first unit blade</label>
-    <description>一把为初号机量身打造的巨型近战切割刃。刀身内嵌的微型振金单元高速震颤，足以撕开装甲与墙体。它被固定在初号机的副武器挂点，与主远程炮组成双武器系统。</description>
-    <equipmentType>None</equipmentType>
+  <!-- ===================================================== -->
+  <!-- 自律炮塔体系：3 门炮塔均挂 CompAutonomousTurret 组件，
+       全自动索敌开火，仅征召时生效，开火消耗初号机能量池。 -->
+  <!-- ===================================================== -->
+
+  <!-- 自动地狱火加农炮塔：近距离高射速撕裂重甲 -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_FU_HellfireShot</defName>
+    <label>hellfire shot</label>
+    <graphicData>
+      <texPath>Things/Projectile/Charge_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>24</damageAmountBase>
+      <armorPenetrationBase>0.60</armorPenetrationBase>
+      <stoppingPower>1.2</stoppingPower>
+      <speed>95</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGun">
+    <defName>Gun_FU_AutoHellfireCannon</defName>
+    <label>auto hellfire cannon turret</label>
+    <description>An autonomous hellfire cannon turret hardwired to the colossus's chassis. Its ultra-fast cooling loop sustains long shredding bursts; the integrated targeting brain only opens fire on threats while the colossus is drafted.</description>
     <techLevel>Spacer</techLevel>
+    <equipmentType>None</equipmentType>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ChargeBlasterHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
     <statBases>
-      <MarketValue>3000</MarketValue>
-      <Mass>60</Mass>
-      <MaxHitPoints>200</MaxHitPoints>
+      <MarketValue>1800</MarketValue>
+      <Mass>26</Mass>
+      <AccuracyTouch>0.32</AccuracyTouch>
+      <AccuracyShort>0.52</AccuracyShort>
+      <AccuracyMedium>0.52</AccuracyMedium>
+      <AccuracyLong>0.32</AccuracyLong>
+      <RangedWeapon_Cooldown>4.2</RangedWeapon_Cooldown>
     </statBases>
     <weaponClasses>
-      <li>Melee</li>
-      <li>MeleePiercer</li>
+      <li>RangedHeavy</li>
     </weaponClasses>
-    <weaponTags>
-      <li>FU_FirstUnitBlade</li>
-    </weaponTags>
-    <graphicData>
-      <texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
-    </graphicData>
-    <uiIconScale>2.0</uiIconScale>
-    <equippedAngleOffset>-25</equippedAngleOffset>
-    <destroyOnDrop>true</destroyOnDrop>
-    <tradeability>None</tradeability>
-    <costList>
-      <Plasteel>30</Plasteel>
-      <ComponentSpacer>2</ComponentSpacer>
-    </costList>
+    <relicChance>0</relicChance>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>Bullet_FU_HellfireShot</defaultProjectile>
+        <warmupTime>0.4</warmupTime>
+        <range>30</range>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <burstShotCount>18</burstShotCount>
+        <soundCast>Shot_ChargeBlaster</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
     <tools>
       <li>
-        <label>blade</label>
+        <label>barrel</label>
         <capacities>
-          <li>Cut</li>
+          <li>Blunt</li>
         </capacities>
-        <power>32</power>
-        <cooldownTime>2.2</cooldownTime>
-      </li>
-      <li>
-        <label>point</label>
-        <capacities>
-          <li>Stab</li>
-        </capacities>
-        <power>28</power>
-        <cooldownTime>1.8</cooldownTime>
+        <power>11</power>
+        <cooldownTime>2.4</cooldownTime>
       </li>
     </tools>
   </ThingDef>
-  <!-- 初号机科技衍生产品：人类可用近战军刀，由初号机召唤祭坛生产 -->
-  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
-    <defName>Melee_FU_ProgressiveKnife</defName>
-    <label>progressive knife</label>
-    <description>基于初号机割裂刃技术缩量制造的高周波军刀。刀身内置微型颤振单元，对重型目标依旧锋利。它只能在初号机召唤祭坛的生产清单中制造。</description>
-    <techLevel>Spacer</techLevel>
-    <statBases>
-      <MarketValue>650</MarketValue>
-      <Mass>2.4</Mass>
-      <MaxHitPoints>110</MaxHitPoints>
-      <WorkToMake>8000</WorkToMake>
-    </statBases>
-    <equippedStatOffsets>
-      <MechBandwidth>-84</MechBandwidth>
-    </equippedStatOffsets>
-    <costList>
-      <Steel>100</Steel>
-      <ComponentIndustrial>3</ComponentIndustrial>
-    </costList>
-    <weaponTags>
-      <li>FU_ProgressiveKnife</li>
-    </weaponTags>
+
+  <!-- 自动电荷冲击炮塔：远距离精准穿甲点射 -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_FU_ChargeShock</defName>
+    <label>charge shock bolt</label>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath>
+      <texPath>Things/Projectile/ChargeLanceShot</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
+      <shaderType>TransparentPostLight</shaderType>
     </graphicData>
-    <uiIconScale>1.15</uiIconScale>
-    <equippedAngleOffset>-40</equippedAngleOffset>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>42</damageAmountBase>
+      <armorPenetrationBase>0.90</armorPenetrationBase>
+      <stoppingPower>1.6</stoppingPower>
+      <speed>84</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGun">
+    <defName>Gun_FU_AutoChargeCannon</defName>
+    <label>auto charge shock cannon turret</label>
+    <description>An autonomous charge cannon turret slaved to the colossus's targeting brain. Each charge bolt punches deep through plated armor at extreme range; the turret itself never fires unless the colossus is drafted.</description>
+    <techLevel>Spacer</techLevel>
+    <equipmentType>None</equipmentType>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ChargeRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>2000</MarketValue>
+      <Mass>28</Mass>
+      <AccuracyTouch>0.28</AccuracyTouch>
+      <AccuracyShort>0.58</AccuracyShort>
+      <AccuracyMedium>0.68</AccuracyMedium>
+      <AccuracyLong>0.72</AccuracyLong>
+      <RangedWeapon_Cooldown>5.0</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+      <li>LongShots</li>
+    </weaponClasses>
+    <relicChance>0</relicChance>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>Bullet_FU_ChargeShock</defaultProjectile>
+        <warmupTime>0.8</warmupTime>
+        <range>42</range>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>8</burstShotCount>
+        <soundCast>Shot_ChargeBlaster</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
     <tools>
       <li>
-        <label>blade</label>
+        <label>barrel</label>
         <capacities>
-          <li>Cut</li>
+          <li>Blunt</li>
         </capacities>
-        <power>20</power>
-        <cooldownTime>1.6</cooldownTime>
-      </li>
-      <li>
-        <label>point</label>
-        <capacities>
-          <li>Stab</li>
-        </capacities>
-        <power>16</power>
-        <cooldownTime>1.4</cooldownTime>
+        <power>11</power>
+        <cooldownTime>2.4</cooldownTime>
       </li>
     </tools>
-    <recipeMaker>
-      <recipeUsers Inherit="False">
-        <li>FirstUnitSummoner</li>
-      </recipeUsers>
-    </recipeMaker>
+  </ThingDef>
+
+  <!-- 自动迫击炮：高抛物线跨墙轰炸，参考原版迫击炮（flyOverhead=true / requireLineOfSight=false） -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_FU_AutoMortarShell</defName>
+    <label>auto mortar shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>50</damageAmountBase>
+      <speed>30</speed>
+      <explosionRadius>3.5</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+      <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGun">
+    <defName>Gun_FU_AutoMortar</defName>
+    <label>auto mortar turret</label>
+    <description>An autonomous lob mortar. It hurls high-explosive shells in a high arc over walls and fortifications, detonating on impact without ever needing line of sight. The targeting brain only engages threats while the colossus is drafted.</description>
+    <techLevel>Spacer</techLevel>
+    <equipmentType>None</equipmentType>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/InfernoCannon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>2200</MarketValue>
+      <Mass>24</Mass>
+      <RangedWeapon_Cooldown>4.0</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+      <li>LongShots</li>
+    </weaponClasses>
+    <relicChance>0</relicChance>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <isMortar>true</isMortar>
+        <requireLineOfSight>false</requireLineOfSight>
+        <minRange>12</minRange>
+        <range>52</range>
+        <forcedMissRadius>2.2</forcedMissRadius>
+        <warmupTime>1.4</warmupTime>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+    </tools>
   </ThingDef>
 
 </Defs>

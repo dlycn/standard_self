@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <FirstUnitSummoner.label>初号机唤醒祭坛</FirstUnitSummoner.label>
-  <FirstUnitSummoner.description>一座将沉睡的初号机绑定到本殖民地的维护摇篮。激活后，它会从储存的物质中重新组装初号机并将其移交殖民地。初号机是一台内置带宽核心的巨型自律工程机械，可同时指挥大规模工作机械队伍，并自动吸收废料与有害垃圾维持能量循环。</FirstUnitSummoner.description>
+  <FirstUnitSummoner.label>唤启祭坛</FirstUnitSummoner.label>
+  <FirstUnitSummoner.description>一座将沉睡的泰坦唤醒并绑定到本殖民地的维护祭坛。充能完成后，它会从储存的原始物质中唤醒泰坦并将其移交殖民地。泰坦是一台内置带宽核心的超重型自律人形巨械，可同时指挥大规模机械族队伍，自动维持守卫编队，并自动为领域内的友好机械族补充能量。注意：这里是唤醒祭坛而非生产设施，无法用于制造物品。</FirstUnitSummoner.description>
 
 </LanguageData>

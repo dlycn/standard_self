@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <FU_BandwidthCore.label>带宽核心</FU_BandwidthCore.label>
-  <FU_BandwidthCore.description>一个植入初号机胸腔深处的核心控制单元。它既是初号机自带的辅助机械心智，也是庞大带宽池的源头——供初号机同时指挥成百上千台工作机械的自律工作。</FU_BandwidthCore.description>
-  <FU_BandwidthCore.descriptionShort>植入初号机的中枢控制单元，提供 +800 机械带宽。</FU_BandwidthCore.descriptionShort>
+  <FU_BandwidthCore.label>泰坦带宽核心</FU_BandwidthCore.label>
+  <FU_BandwidthCore.description>一个植入泰坦胸腔深处的核心控制单元。它既是泰坦自带的超维机械心智，也是庞大带宽池的源头——供泰坦同时指挥数百台工作机械的自律工作。</FU_BandwidthCore.description>
+  <FU_BandwidthCore.descriptionShort>植入泰坦的中枢控制单元，提供 +888 机械带宽与 +6 机械控制组（含机控中枢合计 894 带宽 / 8 控制组）。</FU_BandwidthCore.descriptionShort>
 
 </LanguageData>

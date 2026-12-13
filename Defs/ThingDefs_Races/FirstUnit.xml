@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-  <!-- EVA-01 (初号机) 巨型机械单位 -->
+  <!-- 泰坦：自律人形巨械 -->
   <ThingDef ParentName="SuperHeavyMechanoid">
     <defName>Mech_FirstUnit</defName>
-    <label>evangelion unit-01</label>
-    <description>初号机 — 一台突破原生带宽上限的巨型工程机械族单位。它内置完整的机械链接口与带宽核心，可直接作为独立机械管理者运作。初号机可吸收周边高破损度物品与有害垃圾转化为自身能量，从能量池中汲取动力生成护盾拦截远程与爆炸伤害，还能消耗能量自主建造基础工作机械。它会自动在周边维持一组守卫单位，且完全服从绑定监管者的指令，以自律状态持续执行建设与防卫任务。* 内置 800 总带宽* 支持双武器装备* 自主废料回收与能量循环* 可直接生成建造/工艺/搬运/清洁/救护 5 种基础工作机械</description>
+    <label>titan colossus</label>
+    <description>泰坦 — 一台突破原生带宽上限的超重型自律人形巨械。它内置完整的机械链接口与带宽核心，可直接作为独立机械管理者运作。泰坦可吸收周边高破损度物品与有害垃圾转化为自身能量，从能量池中汲取动力生成能量护盾拦截远程与爆炸伤害，还能消耗能量自主组装大规模工作机械。它会自动在周边维持一支守卫编队，并周期性为领域内的所有友好机械族补充机械能量。机身上还硬接了三座自律炮塔（地狱火加农 / 电荷冲击 / 高爆迫击），征召后自动索敌开火。* 内置 894 机械带宽（含机控中枢共约 900）* 超重型复合装甲 + 生物能量护盾，正面硬抗远程/爆炸伤害* 全域废料回收与能量循环* 智能力场为周边友好机械充电* 自动组装建造/工艺/搬运/清洁/救护工作机械，并维持守卫编队* 三座自律炮塔，征召即自动进入全面压制</description>
     <statBases>
-      <MarketValue>12000</MarketValue>
-      <MoveSpeed>2.2</MoveSpeed>
+      <MarketValue>30000</MarketValue>
+      <MoveSpeed>3.2</MoveSpeed>
       <MechEnergyLossPerHP>0.05</MechEnergyLossPerHP>
       <BandwidthCost>0</BandwidthCost>
-      <ControlTakingTime>60</ControlTakingTime>
-      <ArmorRating_Blunt>0.50</ArmorRating_Blunt>
-      <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
-      <MaxHitPoints>1200</MaxHitPoints>
+      <ControlTakingTime>30</ControlTakingTime>
+      <ArmorRating_Blunt>0.95</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.98</ArmorRating_Sharp>
+      <MaxHitPoints>3000</MaxHitPoints>
     </statBases>
     <race>
       <body>Mech_Centurion</body>
@@ -28,7 +28,7 @@
           <soundCall>Pawn_Mech_Centurion_Call</soundCall>
         </li>
       </lifeStageAges>
-      <baseHealthScale>3.2</baseHealthScale>
+      <baseHealthScale>4.5</baseHealthScale>
       <detritusLeavings>
         <li>
           <def>ChunkMechanoidSlag</def>
@@ -75,87 +75,108 @@
         <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
       </li>
       <li Class="CompProperties_MechRepairable" />
-      <!-- 初号机核心组件：能量池、带宽初始化 -->
+      <!-- 自律炮塔一：地狱火加农炮（近中距高射速撕裂） -->
+      <li Class="FirstUnit.CompProperties_AutonomousTurret">
+        <turretDef>Gun_FU_AutoHellfireCannon</turretDef>
+        <energyPerShot>2</energyPerShot>
+        <requiresLineOfSight>true</requiresLineOfSight>
+        <angleOffset>0</angleOffset>
+      </li>
+      <!-- 自律炮塔二：电荷冲击炮（远距精准穿甲） -->
+      <li Class="FirstUnit.CompProperties_AutonomousTurret">
+        <turretDef>Gun_FU_AutoChargeCannon</turretDef>
+        <energyPerShot>5</energyPerShot>
+        <requiresLineOfSight>true</requiresLineOfSight>
+        <angleOffset>-18</angleOffset>
+      </li>
+      <!-- 自律炮塔三：高爆迫击炮（抛物线跨墙轰炸，无需视线） -->
+      <li Class="FirstUnit.CompProperties_AutonomousTurret">
+        <turretDef>Gun_FU_AutoMortar</turretDef>
+        <energyPerShot>50</energyPerShot>
+        <requiresLineOfSight>false</requiresLineOfSight>
+        <excludeTargetsUnderThickRoof>true</excludeTargetsUnderThickRoof>
+        <angleOffset>18</angleOffset>
+      </li>
+      <!-- 泰坦核心组件：能量池、带宽初始化 -->
       <li Class="FirstUnit.CompProperties_FirstUnitCore">
-        <maxEnergy>10000</maxEnergy>
-        <startEnergy>2000</startEnergy>
-        <energyRegenPerTick>1.0</energyRegenPerTick>
+        <maxEnergy>40000</maxEnergy>
+        <startEnergy>20000</startEnergy>
         <energyPenaltyOverdraw>50</energyPenaltyOverdraw>
-        <defaultPrimaryWeaponDef>Gun_ChargeBlasterHeavy</defaultPrimaryWeaponDef>
-        <defaultSecondaryWeaponDef>Melee_FirstUnitBlade</defaultSecondaryWeaponDef>
+        <!-- 每 tick 从自定义能量池转移到原版机械能量（原版能量 MaxLevel=1，受缺口约束） -->
+        <mechEnergyTransferPerTick>1</mechEnergyTransferPerTick>
         <!-- 主动技能：瞬间传送 -->
-        <teleportEnergyCost>600</teleportEnergyCost>
+        <teleportEnergyCost>300</teleportEnergyCost>
         <!-- 主动技能：EMP 冲击波 -->
-        <shockwaveEnergyCost>1000</shockwaveEnergyCost>
-        <shockwaveRadius>7</shockwaveRadius>
-        <shockwaveDamage>40</shockwaveDamage>
-        <!-- 主动技能：过载模式 -->
-        <overdriveEnergyPerTick>6</overdriveEnergyPerTick>
+        <shockwaveEnergyCost>500</shockwaveEnergyCost>
+        <shockwaveRadius>10</shockwaveRadius>
+        <shockwaveDamage>60</shockwaveDamage>
       </li>
       <!-- 能量护盾：全部远程/爆炸伤害能量吸收 -->
       <li Class="FirstUnit.CompProperties_EnergyShield">
-        <energyPerTick>2</energyPerTick>
-        <energyPerDamage>1.5</energyPerDamage>
-        <startingTicksToReset>1200</startingTicksToReset>
-        <!-- 护盾气泡绘制：基础尺寸区间（按初号机 bodySize=4.0 缩放）与旋转速度 -->
-        <minDrawSize>1.1</minDrawSize>
-        <maxDrawSize>1.45</maxDrawSize>
+        <energyPerTick>0.5</energyPerTick>
+        <energyPerDamage>0.5</energyPerDamage>
+        <startingTicksToReset>600</startingTicksToReset>
+        <!-- 护盾气泡绘制：基础尺寸区间（按泰坦 bodySize=4.0 缩放）与旋转速度 -->
+        <minDrawSize>1.2</minDrawSize>
+        <maxDrawSize>1.7</maxDrawSize>
         <spinSpeedPerTick>0.015</spinSpeedPerTick>
       </li>
       <!-- 废料回收组件：扫描周边破损物品/有害垃圾转化能量 -->
       <li Class="FirstUnit.CompProperties_ScrapRecycler">
-        <scanRadius>10</scanRadius>
-        <scanInterval>250</scanInterval>
-        <maxAbsorbPerScan>2</maxAbsorbPerScan>
-        <minDamagePercent>0.5</minDamagePercent>
-        <energyPerHitpoint>0.06</energyPerHitpoint>
-        <energyBase>10</energyBase>
-        <maxEnergyPerPickup>500</maxEnergyPerPickup>
-        <wastepackEnergy>120</wastepackEnergy>
+        <scanRadius>20</scanRadius>
+        <scanInterval>120</scanInterval>
+        <maxAbsorbPerScan>4</maxAbsorbPerScan>
+        <minDamagePercent>0.3</minDamagePercent>
+        <energyPerHitpoint>0.15</energyPerHitpoint>
+        <energyBase>20</energyBase>
+        <maxEnergyPerPickup>1000</maxEnergyPerPickup>
+        <wastepackEnergy>250</wastepackEnergy>
       </li>
       <!-- 智能力场：周期性为领域内机械族补充原版机械能量 -->
       <li Class="FirstUnit.CompProperties_MechChargeField">
-        <radius>20</radius>
-        <scanInterval>150</scanInterval>
-        <energyPerInterval>0.05</energyPerInterval>
+        <radius>40</radius>
+        <scanInterval>60</scanInterval>
+        <energyPerInterval>0.5</energyPerInterval>
       </li>
       <!-- 机械组装组件：生成工作机械 + 自动维持守卫 -->
       <li Class="FirstUnit.CompProperties_MechAssembler">
         <guardKindDefs>
           <li>Mech_Scyther</li>
           <li>Mech_Pikeman</li>
+          <li>Mech_Lancer</li>
+          <li>Mech_Centurion</li>
         </guardKindDefs>
-        <guardTargetCount>6</guardTargetCount>
-        <guardRadius>15</guardRadius>
-        <guardEnergyCostPerUnit>300</guardEnergyCostPerUnit>
-        <guardCheckInterval>300</guardCheckInterval>
-        <spawnRadius>3</spawnRadius>
-        <defaultWorkerEnergyCost>100</defaultWorkerEnergyCost>
+        <guardTargetCount>12</guardTargetCount>
+        <guardRadius>30</guardRadius>
+        <guardEnergyCostPerUnit>120</guardEnergyCostPerUnit>
+        <guardCheckInterval>200</guardCheckInterval>
+        <spawnRadius>4</spawnRadius>
+        <defaultWorkerEnergyCost>60</defaultWorkerEnergyCost>
         <workerOptions>
           <li>
             <kindDef>Mech_Lifter</kindDef>
-            <energyCost>120</energyCost>
-            <iconPath>UI/Commands/MechAssembler</iconPath>
+            <energyCost>80</energyCost>
+            <iconPath>UI/Commands/FU_Worker_Lifter</iconPath>
           </li>
           <li>
             <kindDef>Mech_Constructoid</kindDef>
-            <energyCost>150</energyCost>
-            <iconPath>UI/Commands/MechAssembler</iconPath>
+            <energyCost>100</energyCost>
+            <iconPath>UI/Commands/FU_Worker_Constructoid</iconPath>
           </li>
           <li>
             <kindDef>Mech_Fabricor</kindDef>
-            <energyCost>180</energyCost>
-            <iconPath>UI/Commands/MechAssembler</iconPath>
+            <energyCost>120</energyCost>
+            <iconPath>UI/Commands/FU_Worker_Fabricor</iconPath>
           </li>
           <li>
             <kindDef>Mech_Cleansweeper</kindDef>
-            <energyCost>90</energyCost>
-            <iconPath>UI/Commands/MechAssembler</iconPath>
+            <energyCost>60</energyCost>
+            <iconPath>UI/Commands/FU_Worker_Cleansweeper</iconPath>
           </li>
           <li>
             <kindDef>Mech_Paramedic</kindDef>
-            <energyCost>140</energyCost>
-            <iconPath>UI/Commands/MechAssembler</iconPath>
+            <energyCost>90</energyCost>
+            <iconPath>UI/Commands/FU_Worker_Paramedic</iconPath>
           </li>
         </workerOptions>
       </li>
@@ -163,10 +184,10 @@
   </ThingDef>
   <PawnKindDef ParentName="HeavyMechanoidKind">
     <defName>Mech_FirstUnit</defName>
-    <label>evangelion unit-01</label>
-    <labelPlural>evangelion unit-01s</labelPlural>
+    <label>titan colossus</label>
+    <labelPlural>titan colossi</labelPlural>
     <race>Mech_FirstUnit</race>
-    <combatPower>900</combatPower>
+    <combatPower>2000</combatPower>
     <isBoss>true</isBoss>
     <maxPerGroup>1</maxPerGroup>
     <allowInMechClusters>false</allowInMechClusters>
