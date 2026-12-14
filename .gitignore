@@ -1,2 +1,3 @@
-/Scripts/
-/SciptStatic/
+/Assemblies/
+/dumpmeta_tmp/
+*.txt

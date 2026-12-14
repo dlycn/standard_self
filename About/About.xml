@@ -1,34 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>泰坦 · 自律人形巨械</name>
-  	<packageId>dlycn.AutonomousDrone</packageId>
+	<name>自律智械</name>
+  	<packageId>dlycn.standardself</packageId>
 	<author>dlycn</author>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<modDependencies>
-		<li>
-			<packageId>Ludeon.RimWorld.Odyssey</packageId>
-			<displayName>Odyssey</displayName>
-		</li>
-	</modDependencies>
 	<loadAfter />
-    <description>&lt;color=orange&gt;&lt;b&gt;泰坦（TITAN）&lt;/b&gt;&lt;/color&gt;
+    <description>&lt;color=orange&gt;&lt;b&gt;带宽核心（Bandwidth Core）&lt;/b&gt;&lt;/color&gt;
 
-&lt;b&gt;&lt;size=22&gt;约 900 带宽自律人形巨械 &amp; 唤启祭坛&lt;/size&gt;&lt;/b&gt;
+轻量化纯 HediffDef 模块：提供一个植入型 Hediff —— 带宽核心。
+将该植入体手术装入机械体躯干部位后可获得：
+• +444 机械带宽（MechBandwidth）
+• +4 机械控制组（MechControlGroups）
+让同一名机械管理者同时指挥远超原有限制的机械部队。
 
-&lt;b&gt;■ 泰坦（TITAN）&lt;/b&gt;
-通过建造唤启祭坛，可唤醒一台内置 894 带宽核心 + 原生机控中枢（合计约 900 带宽 / 8 控制组）的超重型自律人形巨械：
-• 超重型复合装甲与生物能量护盾，正面硬抗远程与爆炸伤害，避免暴毙
-• 全域废料回收：吸收周边高破损度物品与有害垃圾，转化为能量存储
-• 智能力场：为以自身为中心的一定范围内的所有友好机械族持续补充能量，免去手动充电
-• 机械组装：自动维持守卫机械，并消耗能量组装建造/工艺/搬运/清洁/救护 5 种工作机械
-• 消耗能量自主组装大规模工作机械队伍，全部纳入自指挥带宽体系
-• 三座自律炮塔（地狱火加农 / 电荷冲击 / 高爆迫击）：仅征召时自动索敌开火，迫击炮可抛物线跨墙轰炸
-• 瞬间传送 / EMP 冲击波 / 能量护盾等多重作战能力
-• 内置带宽核心与机控中枢，作为独立机械管理者全自主自律工作
-
-无浪费、无培育周期，建造唤启祭坛即可唤醒坚不可摧的自律巨械战力。
-Colony-friendly translation supported.
+无需任何自定义代码与额外贴图，纯 Def 实现。
 </description>
 </ModMetaData>

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <FU_BandwidthCore.label>泰坦带宽核心</FU_BandwidthCore.label>
-  <FU_BandwidthCore.description>一个植入泰坦胸腔深处的核心控制单元。它既是泰坦自带的超维机械心智，也是庞大带宽池的源头——供泰坦同时指挥数百台工作机械的自律工作。</FU_BandwidthCore.description>
-  <FU_BandwidthCore.descriptionShort>植入泰坦的中枢控制单元，提供 +888 机械带宽与 +6 机械控制组（含机控中枢合计 894 带宽 / 8 控制组）。</FU_BandwidthCore.descriptionShort>
+  <FU_BandwidthCore.label>带宽核心</FU_BandwidthCore.label>
+  <FU_BandwidthCore.description>一套植入机械躯干深处的超维控制单元：带宽核心负责带宽池的海量吞吐，带宽队列负责多线指挥与调度。额外提供 +444 机械带宽与 +4 机械控制组，让同一名机械管理者同时指挥远超原有限制的机械部队。此外在宿主身上展开一道能量护盾，承受的所有伤害降低 50%；护盾覆盖下，以宿主为中心、半径 15 格内的己方机械每 300 游戏刻回复 1% 最大机械能量，且护盾承受的伤害越多，回能速度越快。</FU_BandwidthCore.description>
+  <FU_BandwidthCore.descriptionShort>提供 +444 机械带宽与 +4 机械控制组；宿主减伤 50%，范围内己方机械每 300 刻回复 1% 能量（护盾受击时回能更快）。</FU_BandwidthCore.descriptionShort>
+
+  <FU_Transmutation.label>至臻嬗变</FU_Transmutation.label>
+  <FU_Transmutation.description>一场触及本质的超维嬗变：所有生命体共同拥有的基础参数被重新校准至 200%——移动、近战、射击、防御、痛阈与工作效率全面跃升，并叠加上等于超凡部件的视觉、操控与行动力加成，所有种族一视同仁。</FU_Transmutation.description>
+  <FU_Transmutation.descriptionShort>所有通用参数提升至 200%，并含超凡级视觉、操控与行动力加成。</FU_Transmutation.descriptionShort>
 
 </LanguageData>
